@@ -1,0 +1,337 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Fresh vegetable or pure spice catalog item with Bengali name, category, pricing, unit, and live inventory stock.",
+      "type": "object",
+      "properties": {
+        "nameBn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Product display name in Bengali"
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Product reference name in English"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["potato", "onion", "tomato", "leafy", "seasonal", "masala"],
+          "description": "Product category key"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "Selling unit such as 1 kg, 500g, or 1 bunch"
+        },
+        "price": {
+          "type": "number",
+          "description": "Current selling price in INR"
+        },
+        "mrp": {
+          "type": "number",
+          "description": "Original market price in INR"
+        },
+        "stock": {
+          "type": "number",
+          "description": "Available quantity in stock"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 150000,
+          "pattern": "^(|(/src/assets/|https://|data:image/(jpeg|jpg|png|webp);base64,).*)$",
+          "description": "Local studio photo path, HTTPS image URL, compressed raster Data URL, or empty if using botanical illustration"
+        },
+        "illustrationKey": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Fallback or botanical illustration identifier"
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Farm or region of origin"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Short freshness note in Bengali"
+        },
+        "isAvailable": {
+          "type": "boolean",
+          "description": "Whether the product is active for sale"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp"
+        }
+      },
+      "required": [
+        "nameBn",
+        "nameEn",
+        "category",
+        "unit",
+        "price",
+        "mrp",
+        "stock",
+        "imageUrl",
+        "illustrationKey",
+        "origin",
+        "description",
+        "isAvailable",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer vegetable order with delivery PII, bounded line items, payment method, and real-time tracking state.",
+      "type": "object",
+      "properties": {
+        "trackingCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Human-readable order tracking code"
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID of the buyer"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Recipient full name"
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9+\\-\\s]{10,15}$",
+          "description": "Recipient phone number"
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240,
+          "description": "Street and house address"
+        },
+        "landmark": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional nearby landmark"
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[0-9]{6}$",
+          "description": "6-digit delivery postal code"
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of up to 30 ordered vegetable line items"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Items subtotal in INR"
+        },
+        "deliveryFee": {
+          "type": "number",
+          "description": "Delivery charge in INR"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Grand total payable in INR"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["upi", "phonepe", "gpay", "cod"],
+          "description": "Selected payment method"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["paid", "pending_cod"],
+          "description": "Payment settlement status"
+        },
+        "upiReference": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional UPI / PhonePe / Google Pay reference or ID"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["placed", "confirmed", "packed", "out_for_delivery", "delivered", "cancelled"],
+          "description": "Order fulfillment and delivery tracking stage"
+        },
+        "deliveryPartnerId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Assigned delivery partner UID or empty string"
+        },
+        "deliveryPartnerName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Assigned delivery person display name"
+        },
+        "deliveryNote": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Live update note from dispatch or delivery partner"
+        },
+        "deliveryLat": {
+          "type": "number",
+          "description": "Pinned delivery latitude (-90 to 90)"
+        },
+        "deliveryLng": {
+          "type": "number",
+          "description": "Pinned delivery longitude (-180 to 180)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp"
+        }
+      },
+      "required": [
+        "trackingCode",
+        "customerId",
+        "customerName",
+        "customerPhone",
+        "deliveryAddress",
+        "landmark",
+        "pincode",
+        "items",
+        "subtotal",
+        "deliveryFee",
+        "totalAmount",
+        "paymentMethod",
+        "paymentStatus",
+        "upiReference",
+        "status",
+        "deliveryPartnerId",
+        "deliveryPartnerName",
+        "deliveryNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile storing saved delivery address details, strictly isolated to owner and admin.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 15
+        },
+        "defaultAddress": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "defaultPincode": {
+          "type": "string",
+          "maxLength": 6
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["displayName", "email", "phone", "defaultAddress", "defaultPincode", "createdAt", "updatedAt"]
+    },
+    "DeliveryPartner": {
+      "title": "DeliveryPartner",
+      "description": "Delivery staff member managed by the store admin.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9+\\-\\s]{10,15}$"
+        },
+        "area": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "phone", "area", "uid", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public fresh vegetables and spices catalog readable by shoppers and managed strictly by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing delivery PII, payment method, and real-time fulfillment status."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer delivery preferences restricted to owner and admin."
+    },
+    "/delivery_partners/{partnerId}": {
+      "schema": { "$ref": "#/entities/DeliveryPartner" },
+      "description": "Store delivery personnel roster managed by admins."
+    }
+  }
+}
